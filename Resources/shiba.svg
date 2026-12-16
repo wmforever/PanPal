@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 185">
+<defs>
+ <linearGradient id="coat" x2=".2" y2="1"><stop stop-color="#ffd880"/><stop offset=".64" stop-color="#f8a446"/><stop offset="1" stop-color="#e57334"/></linearGradient>
+ <linearGradient id="bib" x2="0" y2="1"><stop stop-color="#fffbeb"/><stop offset="1" stop-color="#ffe2b9"/></linearGradient>
+ <linearGradient id="tie" x2=".3" y2="1"><stop stop-color="#7ffff0"/><stop offset="1" stop-color="#1aa69f"/></linearGradient>
+</defs>
+<style>
+#tail{transform-origin:162px 151px;animation:wag .62s ease-in-out infinite alternate}
+#head{transform-origin:113px 102px;animation:nod 5s ease-in-out infinite}
+#eyes{transform-origin:113px 72px;animation:blink 4s linear infinite}
+#tongue{transform-origin:113px 94px;animation:pant .65s ease-in-out infinite alternate}
+@keyframes wag{to{transform:rotate(12deg)}}@keyframes nod{25%,50%{transform:rotate(-5deg) translateY(3px)}58%,70%{transform:rotate(4deg)}}
+@keyframes blink{0%,52%,58%,100%{transform:scaleY(1)}55%{transform:scaleY(.06)}}
+@keyframes pant{to{transform:scaleY(.68)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<ellipse cx="122" cy="168" rx="92" ry="10" fill="#111224" opacity=".25"/>
+<g stroke="#4e302c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+ <g id="tail"><path d="M148 150Q180 157 181 121C182 75 235 91 218 125Q212 137 200 128C197 159 178 167 154 165" fill="url(#coat)"/>
+ <path d="M207 113Q187 124 200 128Q223 139 220 105Q214 95 202 97L208 103L199 104" fill="url(#bib)" stroke="none"/>
+ <path d="M204 110Q188 120 200 128Q221 138 221 110" fill="none"/></g>
+ <path d="M75 100Q53 122 61 140C30 160 55 174 84 166H147C180 174 193 147 166 139Q169 113 148 98" fill="url(#coat)"/>
+ <ellipse cx="112" cy="143" rx="27" ry="23" fill="url(#bib)" stroke="none"/>
+ <path d="M74 128L72 154Q66 171 84 171Q98 171 97 160L98 136M151 128L154 154Q160 171 142 171Q128 171 129 160L127 136" fill="url(#bib)"/>
+ <path d="M80 169v-6m9 6v-6m48 6v-6m9 6v-6" stroke="#c48759" stroke-width="2"/>
+ <path d="M67 103L112 144L156 105" fill="url(#tie)"/>
+ <path d="M144 111Q177 99 174 116L163 121Q176 131 170 138L141 118" fill="url(#tie)"/>
+ <path d="M103 126l6-5 5 4 9-8" fill="none" stroke="white"/>
+ <g id="head">
+ <path d="M59 52C56 30 60 5 70 7Q85 10 99 29Q114 26 130 29C164 -14 173 14 169 52Q204 113 113 115Q21 113 59 52Z" fill="url(#coat)"/>
+ <path d="M68 42Q65 16 72 18L88 33M158 42Q161 16 154 18L138 33" fill="#a74931" stroke="none"/>
+ <path d="M67 43l6-16 7 8M158 43l-5-16-7 8" fill="#ffbc91" stroke="none"/>
+ <path d="M51 77Q71 81 84 87C99 93 98 75 113 75C128 75 127 93 142 87Q164 77 175 77Q176 111 113 113Q50 111 51 77" fill="url(#bib)" stroke="none"/>
+ <path d="M77 53l9-3m54 0 9 3" stroke="#fff7e1" stroke-width="8"/>
+ <g id="eyes" fill="#302027" stroke="none"><ellipse cx="83" cy="71" rx="8.8" ry="11"/><ellipse cx="143" cy="71" rx="8.8" ry="11"/>
+ <g fill="white"><circle cx="80" cy="67" r="3"/><circle cx="140" cy="67" r="3"/></g></g>
+ <path d="M62 82l10 1m82 0 10-1" stroke="#ff937d" stroke-width="6"/>
+ <path id="tongue" d="M104 93Q105 109 113 109Q121 109 122 93" fill="#ff8388" stroke-width="2.5"/>
+ <path d="M98 90Q103 98 113 91Q123 98 128 90" fill="none"/>
+ <path d="M106 82Q113 79 120 82Q119 89 113 89Q107 89 106 82" fill="#34202a"/>
+ </g>
+</g></svg>

@@ -1,0 +1,48 @@
+const {test}=require('node:test')
+const assert=require('node:assert/strict')
+const M=require('../Resources/market.js')
+test('中文搜索结果解码、去重、过滤，区分沪深同码',()=>{
+  const items=M.suggestions(String.raw`v_hint="sh~000001~上证指数~szzs~ZS^sz~000001~\u5e73\u5b89\u94f6\u884c~payh~GP-A^sz~000001~平安银行~payh~GP-A^hk~02318~中国平安~zgpa~GP^other~0~X"`)
+  assert.deepEqual(items.map(p=>p.id),['sh000001','sz000001'])
+  assert.equal(items[1].name,'平安银行')
+  assert.deepEqual(M.suggestions('v_hint=""'),[])
+})
+test('压缩午休，过滤盘前盘后与非法分钟',()=>{
+  assert.deepEqual(['0925','0930','0959','0960','1130','1200','1300','1301','1500','1501'].map(M.slot),[null,0,29,null,120,null,120,121,240,null])
+})
+const q={id:'sh600900',date:'2026-12-16',time:'10:21:34',price:30.69}
+const raw=JSON.stringify({data:{sh600900:{data:[{date:'20261215',data:['0930 29.5 30']},{date:'20261216',data:['0930 30.70 100 307000','0931 30.71 200 614100','1021 30.70 300 921000','1022 30.71 310 951710']}]}}})
+test('只显示报价当日已交易的分钟，计算均价与分段成交量',()=>{
+  const rows=M.minutes(raw,q)
+  assert.equal(rows.length,3)
+  assert.equal(rows[1].avg,30.705)
+  assert.equal(rows[1].volume,100)
+  assert.equal(M.attach(rows,q).at(-1).price,30.69)
+  assert.equal(rows.at(-1).price,30.70)
+  assert.equal(M.minutes(raw,{...q,date:'2026-12-17'}).length,0)
+  assert.equal(M.minutes('invalid',q).length,0)
+})
+test('不填补缺失时段，不把昨日价格拼接到当日',()=>{
+  const rows=M.minutes(raw,q)
+  assert.equal(M.attach(rows,{...q,time:'10:22:21'}).length,4)
+  assert.equal(M.attach(rows,{...q,time:'13:40:00'}).length,3)
+  assert.equal(M.minutes(raw,{...q,time:'09:12:00'}).length,0)
+})
+test('五日分时按交易日排序，日间重置成交量，保留当日时间边界',()=>{
+  const days=[16,15,14,11,10,9].map(n=>({date:'202612'+String(n).padStart(2,'0'),prec:'10.50',data:['0930 11 5 5500','1000 11.1 17 18870','1500 11.2 100 112000','1530 11.3 102 115260']}))
+  const data=JSON.stringify({data:{sh600900:{data:days}}})
+  const a=M.sessions(data,q)
+  assert.deepEqual(a.map(d=>d.date.slice(-2)),['10','11','14','15','16'])
+  assert.equal(a[0].prev,10.5)
+  assert.equal(a[3].rows.at(-1).time,'15:00')
+  assert.equal(a[4].rows.at(-1).time,'10:00')
+  assert.equal(a[4].rows[0].volume,5)
+})
+test('分钟、周、月蜡烛的开收高低、成交量和独立周期均线',()=>{
+  const rows=[['202612161030','30.70','30.78','30.80','30.60','222885.00'],['202612161130','30.79','30.86','30.88','30.78','33778.00']]
+  const candles=M.candles(rows.reverse())
+  assert.deepEqual(candles[0],{date:'2026-12-16 10:30',open:30.70,price:30.78,high:30.80,low:30.60,volume:222885})
+  assert.equal(M.candles([['2026-12-16',30,31,29,27,50]]).length,0)
+  const a=M.averages(Array.from({length:20},(_,i)=>({price:i+1})))
+  assert.equal(a.at(-1).ma5,18);assert.equal(a.at(-1).ma10,15.5);assert.equal(a.at(-1).ma20,10.5)
+})

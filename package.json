@@ -1,0 +1,30 @@
+{
+  "name": "panpal",
+  "version": "2.6.0",
+  "description": "小盘友 · 桌面宠物与 A 股行情观察工具",
+  "author": "wmforever",
+  "homepage": "https://github.com/wmforever/PanPal",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "Desktop/main.cjs",
+  "scripts": {
+    "prepare": "node Desktop/prompts.cjs",
+    "start": "electron .",
+    "test": "node --test Tests/*.test.js",
+    "smoke": "electron . --desktop-test",
+    "pack": "node Desktop/prompts.cjs && electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.wmforever.panpal",
+    "productName": "PanPal",
+    "directories": {"output":"release"},
+    "files": ["Desktop/*.cjs","!Desktop/prompts.cjs","Desktop/prompts.json","Desktop/*.png","Resources/**/*","!Resources/*.icns"],
+    "win": {"icon":"Desktop/icon.ico","target":["nsis"],"artifactName":"PanPal-${version}-Windows-x64.${ext}"},
+    "nsis": {"oneClick":false,"perMachine":false,"allowToChangeInstallationDirectory":true,"shortcutName":"小盘友 PanPal","createDesktopShortcut":true},
+    "linux": {"icon":"Desktop/icon.png","target":["deb"],"category":"Finance","maintainer":"wmforever <314559364+wmforever@users.noreply.github.com>","artifactName":"PanPal-${version}-Linux-amd64.${ext}"}
+  }
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline';script-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><img src="pet.svg" width="41"><strong>小盘友</strong><span class="sub">A 股</span><i></i><div class="scaleTools" aria-label="面板缩放">
+<button id="smaller" onclick="changeZoom(-1)" title="缩小 ⌘−" aria-label="缩小">−</button>
+<button id="percent" onclick="changeZoom(0)" title="恢复默认大小 ⌘0">100%</button>
+<button id="larger" onclick="changeZoom(1)" title="放大 ⌘+" aria-label="放大">+</button>
+</div>
+<button id="setting" onclick="settings()"></button><button id="close" onclick="send('hide')"></button></header>
+<section id="bar"><label id="monitor"></label><span id="status"></span><i></i><button id="refresh" onclick="refreshPage()" title="立即刷新"></button></section>
+<nav id="subNav" aria-label="页面切换"></nav>
+<main></main>
+<footer>
+<nav id="mainNav" aria-label="主导航"></nav>
+<svg class="grip" viewBox="0 0 20 20"><title>拖动调整面板大小</title><path d="M3 16L16 3M9 16L16 9M15 16L16 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+</footer>
+<div id="shade"><article></article></div>
+<div id="toast"></div>
+<script src="market.js"></script><script src="core.js"></script><script src="intraday.js"></script><script src="intradayUI.js"></script><script src="stockReports.js"></script><script src="ai.js"></script><script src="timeline.js"></script><script src="charts.js"></script><script src="board.js"></script><script src="boardAI.js"></script><script src="review.js"></script><script src="pickers.js"></script><script src="stats.js"></script><script src="ledger.js"></script><script src="tradeUI.js"></script><script src="portfolio.js"></script><script src="radar.js"></script><script src="archive.js"></script><script src="research.js"></script><script src="paper.js"></script><script src="paperUI.js"></script><script src="priceAlerts.js"></script><script src="companions.js"></script><script src="app.js"></script>
+</body></html>

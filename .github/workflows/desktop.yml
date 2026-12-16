@@ -1,0 +1,84 @@
+name: Build desktop installers
+on:
+  workflow_dispatch:
+    inputs:
+      draft:
+        description: Upload tested packages to a new draft release
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Linux desktop dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb libgtk-3-0 libnss3 libasound2 fonts-noto-cjk
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+        shell: bash
+      - name: Windows installer
+        if: runner.os == 'Windows'
+        run: npm run pack -- --win --x64
+      - name: Install Windows package and exercise desktop
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $installer = (Get-ChildItem release/*.exe | Select-Object -First 1).FullName
+          $location = Join-Path $env:RUNNER_TEMP PanPalTest
+          $setup = Start-Process -FilePath $installer -ArgumentList "/S","/D=$location" -PassThru -Wait
+          if ($setup.ExitCode -ne 0) { throw "Setup failed $($setup.ExitCode)" }
+          $app = Join-Path $location PanPal.exe
+          $run = Start-Process -FilePath $app -ArgumentList "--desktop-test" -Wait -PassThru -RedirectStandardOutput test.log -RedirectStandardError errors.log
+          Get-Content test.log,errors.log
+          if ($run.ExitCode -ne 0 -or !(Select-String -Path test.log -Pattern "Desktop smoke passed")) { throw "Desktop test failed $($run.ExitCode)" }
+      - name: Install Debian package and exercise desktop
+        if: runner.os == 'Linux'
+        run: |
+          npm run pack -- --linux --x64
+          sudo apt-get install -y ./release/*.deb
+          binary=$(dpkg-deb -c release/*.deb | awk '$6 ~ /^\.\/opt\/[^/]+\/panpal$/ {print substr($6,2)}')
+          test -x "$binary"
+          xvfb-run -a -s "-screen 0 1920x1200x24" "$binary" --desktop-test | tee test.log
+          grep -q 'Desktop smoke passed' test.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            release/*.exe
+            release/*.deb
+  draft:
+    needs: build
+    if: inputs.draft && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: installer-*
+          merge-multiple: true
+          path: packages
+      - name: Stage installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=v$(node -p "require('./package.json').version")
+          cd packages
+          sha256sum *.exe *.deb > desktop-sha256.txt
+          gh release create "$tag" --draft --target "$GITHUB_SHA" --title "小盘友 PanPal $tag" --notes "Windows and Linux builds" *.exe *.deb desktop-sha256.txt

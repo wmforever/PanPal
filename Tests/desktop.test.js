@@ -1,0 +1,31 @@
+const {test}=require('node:test')
+const assert=require('node:assert/strict')
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path')
+const {urls,endpoint,load,save,aiService}=require('../Desktop/services.cjs')
+test('跨平台行情只连接指定数据源，逐项校验代码和日期',()=>{
+  assert.equal(urls('quote',['sh600000','sz000001'])[0],'https://qt.gtimg.cn/q=sh600000,sz000001')
+  for(const kind of ['history','week','month','minutes','rawDaily'])assert.equal(urls(kind,['sz000001']).length,2)
+  assert.deepEqual(urls('quote',['sh600000','sz000001&x=1']),[])
+  assert.deepEqual(urls('notices',['123456','2026-02-01','other']),[])
+  assert.deepEqual(urls('limitPool',['1234']),[])
+  assert.ok(urls('search',['A&B'])[0].includes('A%26B'))
+})
+test('自定义模型接口限定 HTTPS，保存后更换地址需要重新提供密钥',t=>{
+  for(const url of ['http://example.com/chat/completions','https://me@example.org/chat/completions','https://example.org/chat/completions?key=123'])assert.equal(endpoint('custom',url),null)
+  assert.equal(endpoint('qwen','foo.example'),null)
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'panpal-fixture-'))
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}))
+  const storage={isEncryptionAvailable:()=>true,getSelectedStorageBackend:()=>'gnome_libsecret',encryptString:()=>Buffer.from('encoded')}
+  let result
+  const service=aiService(dir,storage,(...args)=>result=args,true)
+  const m={type:'setAI',provider:'custom',address:'https://example.org/v1/chat/completions',key:'fake-only',model:'example'}
+  service.edit(m)
+  assert.equal(result[2].custom.ready,true)
+  assert.ok(!load(dir,'providers').includes(m.key))
+  service.edit({...m,key:'',address:'https://example.net/v1/chat/completions'})
+  assert.ok(result[3])
+  assert.equal(JSON.parse(load(dir,'providers')).custom.address,m.address)
+  save(dir,'state','{"ok":true}')
+  assert.throws(()=>save(dir,'state','bad data'))
+  assert.equal(load(dir,'state'),'{"ok":true}')
+})

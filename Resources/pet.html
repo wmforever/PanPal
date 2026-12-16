@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<style>
+body{margin:0;font:600 13px -apple-system;color:#f8faf9;overflow:hidden;user-select:none;-webkit-user-select:none;cursor:grab}
+img{width:178px;display:block;position:absolute;bottom:0;left:24px;transform-origin:50% 92%}
+@media(prefers-reduced-motion:no-preference){
+  .enter{animation:arrive .34s ease-out}
+  @keyframes arrive{0%{transform:translateY(7px) scale(.93);opacity:.2}60%{transform:translateY(-3px) scale(1.015)}100%{transform:none;opacity:1}}
+}
+#bubble{background:#1d212bfd;border:1px solid #444954;padding:10px 12px;text-align:center;border-radius:16px;position:absolute;bottom:139px;left:6px;right:6px;line-height:18px;white-space:pre-line;box-shadow:0 3px 6px #0002;opacity:0}
+#bubble:after{content:'';position:absolute;bottom:-8px;left:100px;border:8px solid transparent;border-top-color:#1d212b;border-bottom:0}
+</style><img src="pet.svg" alt="黑猫"><div id="bubble"></div>
+<script>
+const b=document.querySelector('#bubble')
+let requested='pet'
+function setCompanion(id,label){
+  requested=id
+  if(document.querySelector('img').getAttribute('src')===id+'.svg')return
+  const next=new Image()
+  next.alt=label
+  next.onload=()=>{
+    if(requested!==id)return
+    next.className='enter'
+    document.querySelector('img').replaceWith(next)
+  }
+  next.src=id+'.svg'
+}
+function say(text){b.textContent=text;b.style.opacity=text?1:0;b.style.fontSize=text.length>34?'11px':'13px'}
+window.webkit.messageHandlers.app.postMessage({type:'ready'})
+</script></html>

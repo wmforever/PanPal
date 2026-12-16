@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 185">
+<defs>
+ <linearGradient id="coat" x2=".15" y2="1"><stop stop-color="#ffb55b"/><stop offset=".63" stop-color="#ff7938"/><stop offset="1" stop-color="#d64c2d"/></linearGradient>
+ <linearGradient id="bib" x2="0" y2="1"><stop stop-color="#fffde9"/><stop offset="1" stop-color="#ffe3ba"/></linearGradient>
+ <linearGradient id="scarf" x2="0" y2="1"><stop stop-color="#8acaff"/><stop offset="1" stop-color="#5871d5"/></linearGradient>
+</defs>
+<style>
+#tail{transform-origin:153px 154px;animation:wave 2.5s ease-in-out infinite alternate}
+#head{transform-origin:112px 105px;animation:peek 6s ease-in-out infinite}
+#eyes{transform-origin:115px 73px;animation:blink 4.2s linear infinite}
+#glass{transform-origin:157px 139px;animation:look 6s ease-in-out infinite}
+@keyframes wave{to{transform:rotate(-10deg)}}
+@keyframes peek{22%,48%{transform:translateX(4px) rotate(-3deg)}75%{transform:rotate(6deg)}}
+@keyframes look{0%,58%,100%{transform:rotate(29deg)}20%,46%{transform:rotate(0deg) translateY(-4px)}75%{transform:rotate(34deg)}}
+@keyframes blink{0%,44%,50%,100%{transform:scaleY(1)}47%{transform:scaleY(.06)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<ellipse cx="128" cy="168" rx="94" ry="11" fill="#121123" opacity=".26"/>
+<g stroke="#422635" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+ <g id="tail">
+ <path d="M137 155Q211 190 220 118L226 122Q222 91 198 71Q204 99 182 110Q158 120 137 155" fill="url(#coat)"/>
+ <path d="M200 75Q205 99 184 111L198 108L198 122L211 114L218 129L219 115L224 119Q219 93 200 75" fill="url(#bib)" stroke="none"/>
+ </g>
+ <path d="M76 99Q49 137 63 159Q77 176 151 163Q179 148 144 102" fill="url(#coat)"/>
+ <path d="M96 125l-7 17 7-3 12 22 13-22 7 3-7-17" stroke="none" fill="url(#bib)"/>
+ <path d="M79 109Q34 99 25 122L40 120L34 135Q53 134 81 118" fill="url(#scarf)"/>
+ <path d="M65 99Q45 123 109 133Q166 124 153 100" fill="url(#scarf)"/>
+ <path d="M66 137Q40 172 75 171L93 169L92 143M128 143L127 168Q178 182 153 137" fill="#5b393c"/>
+ <g id="head">
+ <path d="M51 61Q36 44 37 7Q65 10 88 33Q109 26 132 33Q155 10 181 7Q182 45 168 61L183 77L172 76L188 88Q157 104 110 118Q62 104 31 88L47 76L36 77Z" fill="url(#coat)"/>
+ <path d="M51 56L43 19L76 39M167 56L175 19L143 39" fill="#5d3135" stroke="none"/>
+ <path d="M58 51L54 33L70 43M162 51L166 33L150 43" fill="#ffb29a" stroke="none"/>
+ <path d="M35 88Q75 74 110 98Q145 74 184 88Q155 102 110 116Q66 103 35 88" fill="url(#bib)" stroke="none"/>
+ <path d="M93 36L108 54L111 43L117 51L127 34" fill="#ffce8b" stroke="none"/>
+ <g id="eyes" stroke="none"><g fill="#392237"><ellipse cx="80" cy="72" rx="9" ry="12"/><ellipse cx="140" cy="72" rx="9" ry="12"/></g>
+ <g fill="white"><circle cx="77" cy="68" r="3.3"/><circle cx="137" cy="68" r="3.3"/></g></g>
+ <path d="M65 90h9m71 0h9" stroke="#ffa492" stroke-width="6"/>
+ <path d="M101 91Q110 88 119 91Q110 104 101 91" fill="#322334"/>
+ <path d="M105 103q7 5 12-3" stroke-width="2.5" fill="none"/>
+ </g>
+ <g id="glass">
+ <path d="M148 101L157 144" stroke-width="15"/>
+ <path d="M148 101L157 144" stroke="#ffc151" stroke-width="8"/>
+ <circle cx="143" cy="77" r="28" stroke-width="10" fill="#a3eaff" fill-opacity=".26"/>
+ <circle cx="143" cy="77" r="28" stroke="#8acaff" stroke-width="4" fill="none"/>
+ <path d="M125 73Q126 62 138 59" stroke="white" stroke-width="5" fill="none"/>
+ <ellipse cx="157" cy="136" rx="15" ry="12" fill="#5b393c"/>
+ </g>
+</g></svg>
